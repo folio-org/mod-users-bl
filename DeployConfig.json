@@ -1,0 +1,76 @@
+{
+  "_disclaimer": "Default values are calibrated against the bugfest reference baseline of 3 standalone tenants and 11 consortia tenants. See ADR-0013 (Module configuration management) for the governance model behind this file.",
+  "description": "mod-users-bl configuration template",
+  "moduleDefaults": {
+    "resources": [
+      {
+        "name": "cpu",
+        "value": "64",
+        "description": "CPU request/limit for the mod-users-bl container"
+      },
+      {
+        "name": "memory",
+        "value": "1024",
+        "description": "Memory hard limit for the mod-users-bl container in MiB"
+      },
+      {
+        "name": "memoryReservation",
+        "value": "896",
+        "description": "Memory reservation (soft limit) for the mod-users-bl container in MiB"
+      }
+    ],
+    "java": [
+      {
+        "name": "xmx",
+        "value": "768m",
+        "description": "Maximum Java heap size"
+      },
+      {
+        "name": "MaxMetaspaceSize",
+        "value": "128m",
+        "description": "Maximum Java metaspace size"
+      },
+      {
+        "name": "MetaspaceSize",
+        "value": "88m",
+        "description": "Initial Java metaspace size"
+      }
+    ],
+    "deployment": {
+      "isHaSupported": true,
+      "replicasRecommendedCount": 2,
+      "description": "mod-users-bl is stateless and supports horizontal scaling."
+    },
+    "kong": {
+      "timeouts": {
+        "connect": "60s",
+        "send": "60s",
+        "read": "60s"
+      },
+      "description": "Default Kong proxy timeouts are sufficient for mod-users-bl API requests."
+    },
+    "EnvVars": [
+      {
+        "name": "JAVA_OPTIONS",
+        "value": "-XX:MaxRAMPercentage=66.0",
+        "description": "Additional JVM options applied to the mod-users-bl process.",
+        "type": "CONFIG",
+        "essential": false
+      },
+      {
+        "name": "EUREKA_LOGIN_PERMS",
+        "value": true,
+        "description": "If false, user permissions for login and login-with-expiry responses are retrieved from mod-permissions instead of mod-roles-keycloak.",
+        "type": "FUNCTIONAL",
+        "essential": false
+      },
+      {
+        "name": "LOOKUP_TIMEOUT",
+        "value": "1000",
+        "description": "Connect and idle timeout in milliseconds of the HTTP client used for calls to other modules.",
+        "type": "CONFIG",
+        "essential": false
+      }
+    ]
+  }
+}
