@@ -1,3 +1,7 @@
+## 8.1.0 IN PROGRESS
+
+* Add DeployConfig.json (ADR-0013 Configuration Management) ([MODUSERBL-247](https://folio-org.atlassian.net/browse/MODUSERBL-247))
+
 ## 8.0.0 2026-04-15
 
 ### Breaking changes
